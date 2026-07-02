@@ -1,0 +1,180 @@
+/* ===========================================
+   PRODUCTS.CSS — Courses Page Styles
+   =========================================== */
+
+/* ====== COURSE CATALOG ====== */
+#catalog {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--color-bg);
+  overflow-x: auto; /* allows horizontal scroll if table is wider than viewport */
+}
+
+#catalog h1 { margin-bottom: var(--space-sm); }
+
+#catalog > p { margin-bottom: var(--space-lg); }
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse; /* merges cell borders into single lines */
+  font-size: 0.9375rem;
+  min-width: 640px; /* prevents table from collapsing too much before scroll kicks in */
+}
+
+caption {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: left;
+  color: var(--color-primary);
+  padding-bottom: 0.75rem;
+  caption-side: top;
+}
+
+/* Table header: navy background, white text */
+thead th {
+  background-color: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-align: left;
+  padding: 0.875rem 1rem;
+  white-space: nowrap;
+}
+
+thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+
+/* Body rows */
+tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition);
+}
+
+/* Stripe: alternate rows get parchment background */
+tbody tr:nth-child(even) {
+  background-color: var(--color-bg-alt);
+}
+
+tbody tr:hover { background-color: #EAF0F8; } /* light navy tint on hover */
+
+tbody td,
+tbody th[scope="row"] {
+  padding: 0.875rem 1rem;
+  vertical-align: middle;
+}
+
+/* Row header (course name) */
+tbody th[scope="row"] {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-align: left;
+}
+
+/* Enquire action link */
+tbody td a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+tbody td a:hover {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Footer row */
+tfoot tr {
+  background-color: var(--color-bg-alt);
+  border-top: 2px solid var(--color-border);
+}
+
+tfoot td {
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+tfoot a { color: var(--color-accent); }
+
+/* ====== IMAGE GALLERY ====== */
+/* CSS Grid: h2 and p span all 3 columns; 6 figures fill rows below */
+#gallery {
+  background-color: var(--color-bg-alt);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#gallery h2,
+#gallery > p {
+  grid-column: 1 / -1; /* span all columns */
+}
+
+#gallery h2 { margin-bottom: 0; }
+#gallery > p { color: var(--color-text-muted); }
+
+#gallery figure {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background-color: var(--color-bg);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+#gallery figure:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+#gallery figure img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 10; /* consistent proportions regardless of image */
+  object-fit: cover;
+}
+
+#gallery figcaption {
+  padding: 0.6rem 0.875rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* ====== ENROLL CTA ====== */
+/* Same style as home CTA — full-width navy, centered */
+#enroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--color-primary);
+  padding: var(--space-xl) 2rem;
+  gap: var(--space-sm);
+}
+
+#enroll h2 { color: #fff; }
+#enroll p { color: rgba(255, 255, 255, 0.85); max-width: 580px; }
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  #gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  #gallery { grid-template-columns: 1fr; }
+  #enroll a.btn { width: 100%; max-width: 280px; }
+}

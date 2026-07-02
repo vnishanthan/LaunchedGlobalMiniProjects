@@ -1,0 +1,224 @@
+/* ===========================================
+   INDEX.CSS — Home Page Styles
+   =========================================== */
+
+/* ====== HERO ====== */
+#hero {
+  background-color: var(--color-primary);
+  text-align: center;
+  padding: 5rem 2rem 4.5rem;
+  /* Full-width: no max-width override needed since base.css doesn't set one */
+}
+
+#hero h1 {
+  color: #fff;
+  font-size: 2.75rem;
+  line-height: 1.2;
+  max-width: 720px;
+  margin: 0 auto 1.25rem;
+}
+
+#hero > p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.125rem;
+  max-width: 620px;
+  margin: 0 auto 2rem;
+}
+
+/* ====== FEATURES ====== */
+/* CSS Grid: h2 spans all 3 columns; the 3 articles fill below */
+#features {
+  background-color: var(--color-bg-alt);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#features h2 {
+  grid-column: 1 / -1; /* spans all columns */
+  text-align: center;
+  margin-bottom: var(--space-xs);
+}
+
+#features article {
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--color-accent);
+}
+
+#features article h3 {
+  font-size: 1.0625rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* ====== STATS ====== */
+/* Flex with 'order' property: all dt labels float to row 1,
+   all dd values float to row 2 — creating a clean 4-column stat grid */
+#stats {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+#stats h2 {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+#stats dl {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+#stats dt {
+  flex: 0 0 25%;
+  order: 1; /* all dts appear before all dds */
+  text-align: center;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  padding: 0 var(--space-md) 0.5rem;
+  border-right: 1px solid var(--color-border);
+}
+
+#stats dd {
+  flex: 0 0 25%;
+  order: 2; /* all dds appear after all dts */
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+  line-height: 1.1;
+  padding: 0.25rem var(--space-md) var(--space-md);
+  border-right: 1px solid var(--color-border);
+}
+
+/* Remove the right border from the last dt and last dd */
+#stats dt:last-of-type,
+#stats dd:last-of-type {
+  border-right: none;
+}
+
+/* ====== TESTIMONIALS ====== */
+#testimonials {
+  background-color: var(--color-bg-alt);
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#testimonials h2 {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+#testimonials blockquote {
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow);
+}
+
+#testimonials blockquote:last-child { margin-bottom: 0; }
+
+#testimonials blockquote p {
+  font-size: 1.0625rem;
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+/* The <footer> inside <blockquote> for the cite */
+#testimonials blockquote footer {
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+
+#testimonials cite {
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* ====== CTA ====== */
+/* Full-width navy section; flex layout centers content and keeps buttons side-by-side */
+#cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  background-color: var(--color-primary);
+  padding: var(--space-xl) 2rem;
+}
+
+#cta h2 {
+  flex: 0 0 100%; /* force full-width row */
+  color: #fff;
+}
+
+#cta > p {
+  flex: 0 0 100%; /* force full-width row */
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+#cta a.btn { margin: 0.25rem; }
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  #features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 3rd article spans both columns if it's alone in its row */
+  #features article:last-child {
+    grid-column: 1 / -1;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  #hero { padding: 3.5rem 1.25rem 3rem; }
+  #hero h1 { font-size: 2rem; }
+  #hero > p { font-size: 1rem; }
+
+  #features { grid-template-columns: 1fr; }
+  #features article:last-child { grid-column: auto; max-width: none; }
+
+  /* Stats: reset to block layout, natural DOM order (dt, dd pairs stacked) */
+  #stats dl { display: block; }
+  #stats dt,
+  #stats dd {
+    flex: none;
+    order: unset;
+    border: none;
+    padding: 0;
+    text-align: center;
+  }
+  #stats dt { margin-top: var(--space-md); font-size: 0.75rem; }
+  #stats dd { font-size: 2rem; }
+
+  #cta { padding: var(--space-lg) 1.25rem; }
+  #cta a.btn { width: 100%; max-width: 280px; }
+}

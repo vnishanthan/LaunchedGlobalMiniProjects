@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO meta tags — unique per page -->
+  <meta name="description" content="Browse TakshaEdu's full course catalog — web development, data science, UI/UX design, digital marketing, cloud computing, and more. Taught in Hindi and English across India.">
+  <meta name="keywords" content="online courses India, web development bootcamp, data science Python, UI UX design course, AWS cloud computing, digital marketing, Hindi medium courses">
+  <meta name="author" content="TakshaEdu">
+
+  <!-- Open Graph: controls how this page appears when shared on WhatsApp, LinkedIn, etc. -->
+  <meta property="og:title" content="Courses | TakshaEdu — Browse Our Catalog">
+  <meta property="og:description" content="120+ courses in tech, design, and business. Taught by industry experts in Hindi and English. EMI options available.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://takshaedu.in/products.html">
+
+  <title>Courses | TakshaEdu — Learn. Grow. Lead.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/products.css">
+</head>
+
+<body>
+
+  <!-- Skip to content: lets keyboard users bypass the navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header role="banner">
+    <a href="index.html" aria-label="TakshaEdu — Go to homepage">
+      <strong>TakshaEdu</strong>
+    </a>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <!-- aria-current="page" marks the active nav link for this page -->
+        <li><a href="products.html" aria-current="page">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main role="main" id="main-content">
+
+    <!-- COURSE CATALOG TABLE -->
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <h1 id="catalog-heading">Our Courses</h1>
+      <p>
+        All courses include lifetime access to recordings, a verified certificate of
+        completion, and membership in TakshaEdu's alumni community of 40,000+ members.
+      </p>
+
+      <table>
+        <caption>TakshaEdu Course Catalog — 2026</caption>
+
+        <thead>
+          <tr>
+            <!-- scope="col": this header applies to the entire column below it -->
+            <th scope="col">Course Name</th>
+            <th scope="col">Duration</th>
+            <th scope="col">Level</th>
+            <th scope="col">Price (&#8377;)</th> <!-- &#8377; = ₹ Rupee symbol -->
+            <th scope="col">Language</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- scope="row" on the first <th> in each row: marks the course name as the row header -->
+
+          <tr>
+            <th scope="row">Full-Stack Web Development</th>
+            <td>16 weeks</td>
+            <td>Intermediate</td>
+            <td>8,999</td>
+            <td>English</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+
+          <tr>
+            <th scope="row">Data Science with Python</th>
+            <td>12 weeks</td>
+            <td>Beginner</td>
+            <td>6,499</td>
+            <td>Hindi + English</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+
+          <tr>
+            <th scope="row">UI/UX Design Fundamentals</th>
+            <td>8 weeks</td>
+            <td>Beginner</td>
+            <td>4,999</td>
+            <td>English</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+
+          <tr>
+            <th scope="row">Digital Marketing Mastery</th>
+            <td>6 weeks</td>
+            <td>Beginner</td>
+            <td>3,499</td>
+            <td>Hindi + English</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+
+          <tr>
+            <th scope="row">Cloud Computing (AWS)</th>
+            <td>10 weeks</td>
+            <td>Intermediate</td>
+            <td>7,999</td>
+            <td>English</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+
+          <tr>
+            <th scope="row">Spoken English for Careers</th>
+            <td>8 weeks</td>
+            <td>All Levels</td>
+            <td>2,999</td>
+            <td>Hindi</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+
+          <tr>
+            <th scope="row">Machine Learning &amp; AI</th>
+            <td>14 weeks</td>
+            <td>Advanced</td>
+            <td>11,999</td>
+            <td>English</td>
+            <td><a href="contact.html">Enquire</a></td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <!-- colspan="6" spans all 6 columns — for a table-wide footnote -->
+            <td colspan="6">
+              All prices include 18% GST. EMI options available from
+              &#8377;500/month (subject to eligibility).
+              For corporate batches and group discounts,
+              <a href="contact.html">contact our team</a>.
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- IMAGE GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Learning in Action</h2>
+      <p>
+        A glimpse into the TakshaEdu experience — our students, sessions, and community
+        from across India.
+      </p>
+
+      <figure>
+        <img
+          src="https://picsum.photos/seed/study01/400/250"
+          alt="Students in a live online session, focused on their laptops in a group setting"
+          width="400"
+          height="250">
+        <figcaption>Live doubt-clearing sessions with expert mentors, held every evening</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="https://picsum.photos/seed/code02/400/250"
+          alt="A student writing code at a desk, learning web development on a laptop"
+          width="400"
+          height="250">
+        <figcaption>Project-based learning — students build real applications from week one</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="https://picsum.photos/seed/mentor03/400/250"
+          alt="A mentor explaining a concept on a whiteboard to a small group of attentive students"
+          width="400"
+          height="250">
+        <figcaption>One-on-one mentorship calls are included with every course</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="https://picsum.photos/seed/grad04/400/250"
+          alt="Graduates in caps and gowns celebrating at a TakshaEdu convocation event"
+          width="400"
+          height="250">
+        <figcaption>Over 12,000 students have graduated from TakshaEdu since 2022</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="https://picsum.photos/seed/mobile05/400/250"
+          alt="A student using the TakshaEdu mobile app on a phone while commuting on a bus"
+          width="400"
+          height="250">
+        <figcaption>Learn on the go — our mobile app works offline for uninterrupted learning</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="https://picsum.photos/seed/team06/400/250"
+          alt="A diverse group of students collaborating on a laptop together at a table"
+          width="400"
+          height="250">
+        <figcaption>Study groups connect learners across India — from Srinagar to Thiruvananthapuram</figcaption>
+      </figure>
+    </section>
+
+    <!-- ENROLL CTA -->
+    <section id="enroll" aria-labelledby="enroll-cta-heading">
+      <h2 id="enroll-cta-heading">Ready to Enroll?</h2>
+      <p>
+        Not sure which course is right for you? Our admissions team will help you choose
+        based on your background, goals, and schedule.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Talk to an Advisor</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <p>
+      <strong>TakshaEdu</strong> — Rooted in Ancient Wisdom. Built for Modern Careers.
+    </p>
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 TakshaEdu Pvt. Ltd. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

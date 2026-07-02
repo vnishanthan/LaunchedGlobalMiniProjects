@@ -1,0 +1,298 @@
+<!--
+  ============================================================
+  BASE TEMPLATE — TakshaEdu
+  ============================================================
+
+  PURPOSE:
+    This file is a REFERENCE TEMPLATE only.
+    It is NOT opened in a browser as a live page.
+
+    All 4 pages (index.html, about.html, products.html,
+    contact.html) copy this entire structure and then:
+      1. Update the <title> and <meta> tags for that page.
+      2. Add aria-current="page" to the correct nav link.
+      3. Replace the PAGE CONTENT block inside <main> with
+         that page's unique content.
+
+  WHY A BASE TEMPLATE?
+    Every page shares the same <head>, <header>, and <footer>.
+    Without a template we'd repeat that structure 4 times.
+    The DRY principle (Don't Repeat Yourself) says: define it
+    once, copy it cleanly, and update only what changes.
+
+  HOW TO USE:
+    Copy this entire file → save as the page filename
+    (e.g. index.html) → follow the [REPLACE] markers.
+  ============================================================
+-->
+
+<!DOCTYPE html>
+<!--
+  lang="en":
+    Tells browsers and screen readers the page language is English.
+    Screen readers use this to select the right voice/pronunciation.
+    For a bilingual page, the primary language goes here; individual
+    paragraphs in another language can use lang="hi" inline.
+-->
+<html lang="en">
+
+<head>
+
+  <!-- ====================================================
+    CHARACTER ENCODING
+    Must be the FIRST tag inside <head>, before anything else.
+    UTF-8 supports every character: Hindi (Devanagari), Tamil,
+    the Indian Rupee ₹ symbol, emoji, etc.
+  ==================================================== -->
+  <meta charset="UTF-8">
+
+  <!-- ====================================================
+    VIEWPORT — Mobile Responsiveness
+    Without this tag, mobile browsers zoom out to show a tiny
+    desktop-sized page. This tag tells them to match the
+    device's actual screen width instead.
+    initial-scale=1.0 means no zoom on first load.
+  ==================================================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ====================================================
+    SEO META TAGS
+    Read by search engines (Google, Bing) and used to build
+    the search result snippet shown to users.
+  ==================================================== -->
+
+  <!--
+    description:
+      The summary text shown under your page title in Google
+      search results. Keep it 150–160 characters max.
+      Make it UNIQUE per page — Google ignores duplicate descriptions.
+  -->
+  <meta name="description" content="[REPLACE: A unique, specific description of THIS page. 150–160 chars max.]">
+
+  <!--
+    keywords:
+      Less influential for Google today, but still indexed by
+      Bing and used by smaller search engines. List relevant
+      terms separated by commas.
+  -->
+  <meta name="keywords" content="online learning, courses, India, TakshaEdu, ed-tech, [REPLACE: page-specific keywords]">
+
+  <!-- Author of the page — usually the company name -->
+  <meta name="author" content="TakshaEdu">
+
+  <!-- ====================================================
+    OPEN GRAPH (OG) TAGS
+    These control how your page looks when someone shares
+    the link on WhatsApp, LinkedIn, Twitter/X, Facebook, etc.
+    The platform reads these to build the "link preview card"
+    (the image + title + description that appears in a chat).
+  ==================================================== -->
+
+  <!-- The title shown in the link preview card -->
+  <meta property="og:title" content="[REPLACE: Page Title] | TakshaEdu">
+
+  <!-- Short description for the preview card -->
+  <meta property="og:description" content="[REPLACE: Preview description for social sharing]">
+
+  <!-- "website" is the standard type for most web pages -->
+  <meta property="og:type" content="website">
+
+  <!-- The full URL of this specific page -->
+  <meta property="og:url" content="https://takshaedu.in/[REPLACE: filename].html">
+
+  <!-- ====================================================
+    PAGE TITLE
+    Appears in three places:
+      1. The browser tab
+      2. Google search results (blue clickable link)
+      3. Browser history and bookmarks
+    Format: "Page Name | Site Name"
+    Keep under 60 characters so it doesn't get cut off.
+  ==================================================== -->
+  <title>[REPLACE: Page Name] | TakshaEdu — Learn. Grow. Lead.</title>
+
+  <!-- ====================================================
+    STYLESHEET LINK
+    Commented out until Phase 2 (CSS discussion complete).
+    href="css/styles.css" is a RELATIVE path — it looks for
+    the styles.css file inside a folder named "css" in the
+    same directory as this HTML file.
+    Uncomment this line on EVERY page when CSS is ready.
+  ==================================================== -->
+  <!-- <link rel="stylesheet" href="css/styles.css"> -->
+
+</head>
+
+<body>
+
+  <!-- ====================================================
+    SKIP NAVIGATION LINK — Accessibility
+    This is the very first focusable element on the page.
+
+    WHY IT EXISTS:
+      Keyboard users and screen reader users navigate page
+      to page by pressing Tab. Without this link, they must
+      Tab through every item in the navigation bar on EVERY
+      page before reaching the main content.
+      The skip link lets them jump directly to <main>.
+
+    HOW IT WORKS:
+      href="#main-content" targets the id="main-content"
+      on the <main> element below. Clicking or pressing Enter
+      moves focus there, skipping the entire header and nav.
+
+    VISUAL BEHAVIOUR (Phase 2):
+      Visually hidden by default (off-screen with CSS).
+      Appears on screen only when focused via keyboard.
+      Sighted mouse users never see it; keyboard users rely on it.
+  ==================================================== -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ====================================================
+    HEADER — role="banner"
+
+    <header> is a semantic HTML5 element for the introductory
+    content at the top of the page (or section). When it is
+    a direct child of <body>, it represents the site header.
+
+    role="banner":
+      The ARIA landmark role for the site header.
+      Although <header> already implies this role, being
+      explicit helps older assistive technologies (screen
+      readers from 2015 and earlier) that may not fully
+      understand HTML5 semantics.
+
+    RULE: Only ONE role="banner" per page.
+  ==================================================== -->
+  <header role="banner">
+
+    <!--
+      Site logo / brand name.
+      Wrapped in <a href="index.html"> so clicking the logo
+      always takes the user back to the home page — a universal
+      web convention users expect.
+
+      aria-label provides a descriptive name for the link.
+      Without it, a screen reader would just say "link: TakshaEdu"
+      which is ambiguous. With it: "TakshaEdu — Go to homepage".
+
+      In production: replace <strong> with an <img> logo.
+      Example:
+        <img src="images/logo.svg" alt="TakshaEdu" width="160" height="40">
+      The alt text on a logo image should be the company name only.
+    -->
+    <a href="index.html" aria-label="TakshaEdu — Go to homepage">
+      <strong>TakshaEdu</strong>
+    </a>
+
+    <!-- ====================================================
+      PRIMARY NAVIGATION — role="navigation"
+
+      <nav> is the HTML5 semantic element for navigation blocks.
+      It is implicitly role="navigation", but we add it
+      explicitly as required by the assignment.
+
+      aria-label="Main navigation":
+        This page will have TWO <nav> elements (one in the
+        header, one in the footer). Each needs a distinct
+        aria-label so screen readers can distinguish them
+        (announced as "Main navigation, list, 4 items" vs
+        "Footer navigation, list, 4 items").
+
+      WHY A <ul> LIST?
+        Navigation links as a list is the correct semantic
+        pattern. Screen readers announce "list, 4 items" which
+        tells blind users the size of the navigation upfront.
+        Using plain <a> tags without a list loses that context.
+
+      [REPLACE]: Set aria-current="page" on the link for
+      the current page. Remove it from all others.
+      Example for the About page: <a href="about.html" aria-current="page">About</a>
+    ==================================================== -->
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">[REPLACE: add aria-current="page" if this is the Home page]Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </header>
+  <!-- END HEADER -->
+
+  <!-- ====================================================
+    MAIN CONTENT — role="main"
+
+    <main> contains the dominant, unique content of the page.
+    Everything here is different on each page.
+
+    id="main-content":
+      The target anchor for the skip link above.
+      The browser moves focus here when the skip link is used.
+
+    role="main":
+      Explicit ARIA landmark for the main content area.
+      Same reason as role="banner" — explicit is more compatible.
+
+    RULE: Only ONE <main> per page.
+  ==================================================== -->
+  <main role="main" id="main-content">
+
+    <!-- ====================================================
+      [REPLACE]: DELETE THIS COMMENT AND INSERT THE
+      PAGE-SPECIFIC CONTENT FOR THIS PAGE HERE.
+      Each page has its own unique <section>, <article>,
+      <table>, <form>, etc. inside this <main> block.
+    ==================================================== -->
+
+  </main>
+  <!-- END MAIN -->
+
+  <!-- ====================================================
+    FOOTER — role="contentinfo"
+
+    <footer> contains supplementary info: copyright, links,
+    contact details, legal notices.
+
+    role="contentinfo":
+      The ARIA landmark for the page footer.
+      Tells screen readers "this is the footer information
+      for the whole document" — distinct from a section footer.
+
+    RULE: Only ONE role="contentinfo" per page.
+  ==================================================== -->
+  <footer role="contentinfo">
+
+    <!-- Tagline / brand statement -->
+    <p>
+      <strong>TakshaEdu</strong> — Rooted in Ancient Wisdom. Built for Modern Careers.
+    </p>
+
+    <!--
+      Footer navigation:
+        Same links as the header for convenience.
+        aria-label="Footer navigation" distinguishes this
+        from the "Main navigation" in the header.
+    -->
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!--
+      &copy; is the HTML entity for the © copyright symbol.
+      Using entities instead of copy-pasting symbols ensures
+      correct rendering across all browsers and encodings.
+    -->
+    <p>&copy; 2026 TakshaEdu Pvt. Ltd. All rights reserved.</p>
+
+  </footer>
+  <!-- END FOOTER -->
+
+</body>
+</html>

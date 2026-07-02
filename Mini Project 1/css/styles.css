@@ -1,0 +1,29 @@
+/*
+  styles.css — TakshaEdu
+  ============================================================
+  STATUS: Pending — this file will be filled in after the
+  CSS discussion in Phase 2 of the project.
+
+  Before writing any CSS rules, we will walk through:
+    1. What a stylesheet is and how browsers apply it
+    2. Selectors (element, class, id) — when to use each
+    3. The Box Model (margin, border, padding, content)
+    4. Display values (block, inline, inline-block, flex)
+    5. Units (px, %, rem) — why rem is preferred
+    6. Colors (hex, rgb/rgba, named)
+    7. The Cascade and Specificity — which rule wins?
+    8. CSS Custom Properties (variables) for consistency
+    9. CSS Reset — why browsers add default styles
+
+  Once the discussion is complete, this file will grow to include:
+    - CSS Custom Properties for colors and typography
+    - A minimal CSS reset
+    - Base typography and body styles
+    - Navigation layout (horizontal, with active state)
+    - Section spacing and page rhythm
+    - Table visual styling
+    - Image gallery layout (flexbox or grid)
+    - Form field styling
+    - Skip link accessibility styles
+  ============================================================
+*/

@@ -1,0 +1,139 @@
+/* ===========================================
+   ABOUT.CSS — About Page Styles
+   =========================================== */
+
+/* ====== OUR STORY ====== */
+#story {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--color-bg);
+}
+
+#story h1 { margin-bottom: var(--space-md); }
+
+#story p { font-size: 1.0625rem; }
+
+/* ====== MISSION & VISION ====== */
+#mission {
+  background-color: var(--color-bg-alt);
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#mission h2 { margin-bottom: var(--space-lg); }
+
+#mission h3 {
+  font-size: 1.0625rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-md);
+  margin-bottom: 0.4rem;
+}
+
+#mission h3:first-of-type { margin-top: 0; }
+
+#mission p { color: var(--color-text); }
+
+/* Custom bullet list using ::before pseudo-element */
+#mission ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#mission ul li {
+  padding-left: 1.5rem;
+  position: relative;
+  margin-bottom: 0.6rem;
+}
+
+#mission ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em; /* vertically centers the dot with the text */
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* ====== TEAM ====== */
+/* CSS Grid: h2 spans all 3 columns; 3 team articles fill the row below */
+#team {
+  background-color: var(--color-bg);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#team h2 {
+  grid-column: 1 / -1; /* spans all columns */
+  text-align: center;
+  margin-bottom: var(--space-xs);
+}
+
+#team > article {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  text-align: center;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+#team > article:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+/* Circular team photos */
+#team figure { margin-bottom: var(--space-sm); }
+
+#team figure img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid var(--color-accent);
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+#team figcaption {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.4rem;
+}
+
+#team h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+}
+
+#team article p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  #team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #team {
+    grid-template-columns: 1fr;
+  }
+
+  #team > article { max-width: 400px; margin: 0 auto; width: 100%; }
+}

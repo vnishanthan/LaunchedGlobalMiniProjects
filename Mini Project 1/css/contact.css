@@ -1,0 +1,200 @@
+/* ===========================================
+   CONTACT.CSS — Contact Page Styles
+   =========================================== */
+
+/* ====== Page intro (h1 + p directly in <main>) ====== */
+main > h1 {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--space-xl) 2rem 0;
+}
+
+main > h1 + p {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.75rem 2rem 0;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+}
+
+/* ====== CONTACT INFO ====== */
+#contact-info {
+  background-color: var(--color-bg-alt);
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: var(--space-lg);
+}
+
+#contact-info h2 { margin-bottom: var(--space-md); }
+
+/* <address> reset: browser default is italic, we override */
+address {
+  font-style: normal;
+  line-height: 1.85;
+}
+
+address p { margin-bottom: 0.75rem; }
+
+address strong {
+  display: block;
+  font-size: 1.0625rem;
+  color: var(--color-primary);
+  margin-bottom: 0.1rem;
+}
+
+address a { font-weight: 500; }
+
+/* ====== CONTACT FORM ====== */
+#contact-form {
+  background-color: var(--color-bg);
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#contact-form h2 { margin-bottom: var(--space-lg); }
+
+form {
+  max-width: 680px;
+}
+
+/* Asterisk note */
+form > p:first-of-type {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* Labels */
+form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin-bottom: 0.35rem;
+  margin-top: var(--space-md);
+}
+
+form label:first-of-type { margin-top: 0; }
+
+/* All text inputs, email, tel, select, textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none; /* we use :focus-visible from base.css instead */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(232, 120, 12, 0.15);
+}
+
+/* Textarea: only allow vertical resize */
+textarea { resize: vertical; }
+
+/* Select: remove OS default arrow; add custom chevron via background-image */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5568' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* Phone hint text */
+#phone-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+}
+
+/* Fieldset for radio group */
+fieldset {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
+}
+
+legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  padding: 0 0.4rem;
+  font-family: var(--font-heading);
+}
+
+/* Radio button labels */
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 400;
+  cursor: pointer;
+  color: var(--color-text);
+  margin-top: 0.6rem;
+}
+
+fieldset label:first-of-type { margin-top: 0.25rem; }
+
+/* accent-color applies the brand color to native radio buttons */
+input[type="radio"] {
+  accent-color: var(--color-accent);
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Submit button */
+button[type="submit"] {
+  margin-top: var(--space-lg);
+  background-color: var(--color-accent);
+  color: #fff;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 2.5rem;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+              transform var(--transition);
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  transform: translateY(-1px);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  main > h1,
+  main > h1 + p {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  button[type="submit"] { width: 100%; }
+}

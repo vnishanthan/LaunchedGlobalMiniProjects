@@ -1,0 +1,296 @@
+/* ===========================================
+   BASE.CSS — TakshaEdu Shared Styles
+   =========================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap');
+
+/* ====== CSS Custom Properties ====== */
+:root {
+  /* Colors */
+  --color-primary:      #1B3A6B;
+  --color-accent:       #E8780C;
+  --color-accent-dark:  #C4660A;
+  --color-bg:           #FFFFFF;
+  --color-bg-alt:       #F7F4EE;
+  --color-text:         #1A202C;
+  --color-text-muted:   #4A5568;
+  --color-text-on-dark: #FFFFFF;
+  --color-border:       #D1D5DB;
+
+  /* Typography */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Misc */
+  --radius:     8px;
+  --radius-sm:  4px;
+  --shadow:     0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.14);
+  --transition: 0.2s ease;
+}
+
+/* ====== CSS Reset ====== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ====== Base Body ====== */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* ====== Typography ====== */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+h1 { font-size: 2.5rem;   font-weight: 700; }
+h2 { font-size: 1.875rem; font-weight: 600; }
+h3 { font-size: 1.25rem;  font-weight: 600; }
+
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+ul, ol { padding-left: 1.5rem; }
+li { margin-bottom: 0.3rem; }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+/* ====== Links ====== */
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  transition: color var(--transition);
+}
+
+a:hover { color: var(--color-accent-dark); }
+
+/* ====== Focus (accessibility) ====== */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ====== Skip Link ====== */
+/* Hidden off-screen; slides in only when focused via keyboard */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  background-color: var(--color-accent);
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 0; }
+
+/* ====== Header ====== */
+header[role="banner"] {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-primary);
+  padding: 0 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Logo link */
+header[role="banner"] > a {
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+header[role="banner"] > a strong { color: inherit; }
+
+/* ====== Main Navigation ====== */
+header[role="banner"] nav ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+header[role="banner"] nav li { margin-bottom: 0; }
+
+header[role="banner"] nav a {
+  display: block;
+  padding: 1.25rem 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: color var(--transition), border-bottom-color var(--transition);
+  white-space: nowrap;
+}
+
+header[role="banner"] nav a:hover,
+header[role="banner"] nav a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--color-accent);
+}
+
+/* ====== Footer ====== */
+footer[role="contentinfo"] {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-dark);
+  text-align: center;
+  padding: var(--space-lg) 2rem;
+}
+
+footer[role="contentinfo"] p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-xs);
+}
+
+footer[role="contentinfo"] strong { color: var(--color-accent); }
+
+footer[role="contentinfo"] nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0.25rem 1.5rem;
+  padding: var(--space-sm) 0;
+  margin: 0;
+}
+
+footer[role="contentinfo"] nav li { margin-bottom: 0; }
+
+footer[role="contentinfo"] a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--transition);
+}
+
+footer[role="contentinfo"] a:hover { color: var(--color-accent); }
+
+/* ====== Buttons ====== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  line-height: 1.4;
+  transition: background-color var(--transition), color var(--transition),
+              border-color var(--transition), transform var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* For buttons on dark (navy) backgrounds */
+.btn-outline-white {
+  background-color: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-color: #fff;
+}
+
+/* ====== Section Base Padding ====== */
+main > section,
+main > article {
+  padding: var(--space-xl) 2rem;
+}
+
+/* ====== Responsive — Mobile Header ====== */
+@media (max-width: 768px) {
+  header[role="banner"] {
+    flex-wrap: wrap;
+    padding: 0 1rem;
+  }
+
+  header[role="banner"] > a { padding: 0.875rem 0; }
+
+  header[role="banner"] nav {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  header[role="banner"] nav ul { justify-content: space-around; }
+
+  header[role="banner"] nav a {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+
+  main > section,
+  main > article {
+    padding: var(--space-lg) 1.25rem;
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO meta tags — unique per page -->
+  <meta name="description" content="Contact TakshaEdu — reach our admissions team for course guidance, corporate enquiries, or general support. Based in Bengaluru. We respond within 24 hours.">
+  <meta name="keywords" content="contact TakshaEdu, course enquiry, admissions India, TakshaEdu Bengaluru, online learning support, corporate training">
+  <meta name="author" content="TakshaEdu">
+
+  <!-- Open Graph: controls how this page appears when shared on WhatsApp, LinkedIn, etc. -->
+  <meta property="og:title" content="Contact TakshaEdu — Get in Touch">
+  <meta property="og:description" content="Questions about our courses? Reach TakshaEdu's admissions team. We respond within 24 hours.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://takshaedu.in/contact.html">
+
+  <title>Contact | TakshaEdu — Learn. Grow. Lead.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+  <!-- Skip to content: lets keyboard users bypass the navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header role="banner">
+    <a href="index.html" aria-label="TakshaEdu — Go to homepage">
+      <strong>TakshaEdu</strong>
+    </a>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Courses</a></li>
+        <!-- aria-current="page" marks the active nav link for this page -->
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main role="main" id="main-content">
+
+    <h1>Contact Us</h1>
+    <p>
+      Have a question about a course, admission, or partnership? We'd love to hear from you.
+      Our team responds within 24 hours on working days.
+    </p>
+
+    <!-- CONTACT INFO -->
+    <section id="contact-info" aria-labelledby="contact-info-heading">
+      <h2 id="contact-info-heading">Find Us</h2>
+
+      <!-- <address> is the semantic element for contact information -->
+      <address>
+        <p>
+          <strong>TakshaEdu Pvt. Ltd.</strong><br>
+          45 Rajaji Nagar, 4th Floor,<br>
+          Bengaluru, Karnataka 560010<br>
+          India
+        </p>
+        <p>Email: <a href="mailto:hello@takshaedu.in">hello@takshaedu.in</a></p>
+        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+        <p>Admissions (Hindi helpline): <a href="tel:+918765432109">+91 87654 32109</a></p>
+        <p>Office Hours: Monday – Saturday, 9:00 AM – 6:00 PM IST</p>
+      </address>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact-form" aria-labelledby="form-heading">
+      <h2 id="form-heading">Send Us a Message</h2>
+
+      <form
+        action="#"
+        method="post"
+        novalidate
+        onsubmit="event.preventDefault(); alert('Thank you! Our team will get back to you within 24 hours.'); this.reset();">
+        <!-- onsubmit: prevents actual submission on this static demo site.
+             event.preventDefault() stops the page from navigating.
+             this.reset() clears the form after the message. -->
+
+        <p>Fields marked with <span aria-hidden="true">*</span> are required.</p>
+
+        <!-- Full Name -->
+        <label for="full-name">
+          Full Name <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="full-name"
+          name="full-name"
+          required
+          aria-required="true"
+          autocomplete="name"
+          placeholder="e.g. Priya Sharma">
+
+        <!-- Email -->
+        <label for="email">
+          Email Address <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          aria-required="true"
+          autocomplete="email"
+          placeholder="e.g. priya@gmail.com">
+
+        <!-- Phone -->
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          autocomplete="tel"
+          pattern="[6-9][0-9]{9}"
+          placeholder="10-digit Indian mobile number"
+          aria-describedby="phone-hint">
+        <!-- aria-describedby links this input to the hint paragraph below -->
+        <p id="phone-hint">10 digits starting with 6, 7, 8, or 9</p>
+
+        <!-- Course Interest -->
+        <label for="course">Course You Are Interested In</label>
+        <select id="course" name="course">
+          <option value="">-- Select a course --</option>
+          <option value="fullstack">Full-Stack Web Development</option>
+          <option value="datascience">Data Science with Python</option>
+          <option value="uiux">UI/UX Design Fundamentals</option>
+          <option value="marketing">Digital Marketing Mastery</option>
+          <option value="cloud">Cloud Computing (AWS)</option>
+          <option value="english">Spoken English for Careers</option>
+          <option value="ml">Machine Learning &amp; AI</option>
+          <option value="other">Other / Not Sure Yet</option>
+        </select>
+
+        <!-- How Did You Hear About Us — radio group -->
+        <!-- <fieldset> + <legend> is required for grouping radio buttons accessibly -->
+        <fieldset>
+          <legend>How Did You Hear About Us?</legend>
+          <label>
+            <input type="radio" name="source" value="social-media">
+            Social Media (Instagram, LinkedIn, YouTube)
+          </label>
+          <label>
+            <input type="radio" name="source" value="friend">
+            Friend or Family Referral
+          </label>
+          <label>
+            <input type="radio" name="source" value="google">
+            Google Search
+          </label>
+          <label>
+            <input type="radio" name="source" value="other">
+            Other
+          </label>
+        </fieldset>
+
+        <!-- Message -->
+        <label for="message">
+          Your Message <span aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          required
+          aria-required="true"
+          placeholder="Tell us how we can help — which course you are interested in, your background, or any questions you have..."></textarea>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <p>
+      <strong>TakshaEdu</strong> — Rooted in Ancient Wisdom. Built for Modern Careers.
+    </p>
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 TakshaEdu Pvt. Ltd. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
