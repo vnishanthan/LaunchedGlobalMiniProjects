@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Component Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="showcase">
+
+    <header class="showcase__header">
+      <h1 class="showcase__title">UI Component Showcase</h1>
+      <p class="showcase__desc">
+        8 reusable components — BEM naming, CSS custom properties, hover &amp; focus animations.
+      </p>
+    </header>
+
+    <!-- 1. Button -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">01 — Button</h2>
+      <div class="demo">
+        <button class="btn btn--primary" type="button">Primary Button</button>
+      </div>
+    </section>
+
+    <!-- 2. Card -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">02 — Card</h2>
+      <div class="demo">
+        <div class="card">
+          <img class="card__image" src="https://picsum.photos/seed/uishowcase/400/220" alt="Card preview">
+          <div class="card__body">
+            <h3 class="card__title">Card Title</h3>
+            <p class="card__description">
+              A short description showing how text wraps alongside the image
+              and title inside the card body.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Badge / Tag Chip -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">03 — Badge / Tag Chip</h2>
+      <div class="demo demo--row">
+        <span class="chip">
+          React
+          <button class="chip__remove" type="button" aria-label="Remove React tag">&times;</button>
+        </span>
+        <span class="chip">
+          CSS
+          <button class="chip__remove" type="button" aria-label="Remove CSS tag">&times;</button>
+        </span>
+        <span class="chip">
+          BEM
+          <button class="chip__remove" type="button" aria-label="Remove BEM tag">&times;</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- 4. Progress Bar -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">04 — Progress Bar</h2>
+      <div class="demo demo--col">
+        <div
+          class="progress"
+          role="progressbar"
+          aria-valuenow="65"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          tabindex="0">
+          <div class="progress__fill"></div>
+        </div>
+        <p class="demo__hint">65% complete — hover or focus to see ring</p>
+      </div>
+    </section>
+
+    <!-- 5. Form Input -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">05 — Form Input</h2>
+      <div class="demo">
+        <label class="field">
+          <span class="field__label">Email address</span>
+          <input class="field__input" type="email" placeholder="you@example.com">
+        </label>
+      </div>
+    </section>
+
+    <!-- 6. Tooltip -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">06 — Tooltip</h2>
+      <div class="demo">
+        <div class="tooltip-wrapper">
+          <button class="tooltip-wrapper__trigger" type="button">Hover or focus me</button>
+          <span class="tooltip">Helpful hint text</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Breadcrumb Trail -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">07 — Breadcrumb Trail</h2>
+      <div class="demo">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">Home</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">Components</a></li>
+            <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Button</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 8. Pagination -->
+    <section class="showcase-section">
+      <h2 class="showcase-section__label">08 — Pagination</h2>
+      <div class="demo">
+        <ul class="pagination">
+          <li class="pagination__item pagination__item--disabled">
+            <a class="pagination__link" href="#" aria-disabled="true">&larr; Prev</a>
+          </li>
+          <li class="pagination__item pagination__item--active">
+            <a class="pagination__link" href="#" aria-current="page">1</a>
+          </li>
+          <li class="pagination__item"><a class="pagination__link" href="#">2</a></li>
+          <li class="pagination__item"><a class="pagination__link" href="#">3</a></li>
+          <li class="pagination__item"><a class="pagination__link" href="#">4</a></li>
+          <li class="pagination__item">
+            <a class="pagination__link" href="#">Next &rarr;</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

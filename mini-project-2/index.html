@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Navarasa — A premium modern Indian restaurant in Bengaluru. Nine emotions, one table. Explore our seasonal menu crafted with heritage spices.">
+  <meta name="author" content="Navarasa">
+  <meta property="og:title" content="Navarasa — Nine Emotions. One Table.">
+  <meta property="og:description" content="Premium modern Indian dining in Bengaluru. Seasonal menus, heritage recipes, curated wine pairings.">
+  <meta property="og:type" content="website">
+  <title>Navarasa — Nine Emotions. One Table.</title>
+
+  <!-- Google Fonts: loaded in CSS via @import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <!-- The checkbox + label + menu ORDER is critical for the CSS-only hamburger:
+       the ~ sibling combinator only works forward in the DOM -->
+  <header class="nav" role="banner">
+    <div class="nav__inner">
+
+      <a href="#home" class="nav__logo" aria-label="Navarasa — go to top">
+        <span class="nav__logo-text">Navarasa</span>
+      </a>
+
+      <!-- Hidden checkbox: holds the open/closed state -->
+      <input type="checkbox" id="nav-toggle" class="nav__toggle-input" aria-hidden="true">
+
+      <!-- Clicking this label toggles the checkbox state -->
+      <label for="nav-toggle" class="nav__toggle-label" aria-label="Toggle navigation menu">
+        <span class="nav__hamburger"></span>
+      </label>
+
+      <!-- Menu: hidden by default on mobile, shown when checkbox is :checked -->
+      <ul class="nav__menu" role="navigation" aria-label="Main navigation">
+        <li class="nav__item"><a href="#about"   class="nav__link">About</a></li>
+        <li class="nav__item"><a href="#menu"    class="nav__link">Menu</a></li>
+        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+        <li class="nav__item">
+          <a href="#contact" class="nav__link nav__link--cta">Reserve a Table</a>
+        </li>
+      </ul>
+
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-label="Hero">
+
+      <!-- Background image div: animated separately from content -->
+      <div class="hero__bg" role="img" aria-label="Navarasa restaurant ambience"></div>
+
+      <div class="hero__content">
+        <p class="hero__tagline">Since 2018 &middot; Bengaluru</p>
+        <h1 class="hero__title">Navarasa</h1>
+        <p class="hero__subtitle">Nine Emotions. One Table.</p>
+        <a href="#menu" class="hero__cta">Explore Menu</a>
+      </div>
+
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+
+      <div class="about__inner">
+
+        <div class="about__text">
+          <p class="about__label">Our Story</p>
+          <h2 class="about__title" id="about-title">Where Flavour Meets Feeling</h2>
+          <p class="about__body">
+            Navarasa was born in 2018 from a simple conviction: that Indian cuisine is as
+            complex and emotional as the classical arts. Named after the nine Sanskrit rasas
+            — the fundamental emotions that govern human experience — we believe every dish
+            should evoke something deeper than taste.
+          </p>
+          <p class="about__body">
+            Our head chef, Vikram Anand, trained at the Culinary Institute of America before
+            returning to Bengaluru to reinterpret the grandmother's recipes he grew up with.
+            Every ingredient on the menu is sourced from farms within 200 km of our kitchen.
+          </p>
+        </div>
+
+        <div class="about__image">
+          <div class="about__image-frame">
+            <img
+              src="https://picsum.photos/seed/nv-interior/800/600"
+              alt="The warm interior of Navarasa restaurant — dim lighting, dark wood and gold accents"
+              width="800"
+              height="600">
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================== MENU ===================== -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+
+      <div class="menu__inner">
+
+        <div class="menu__header">
+          <p class="menu__label">What We Serve</p>
+          <h2 class="menu__title" id="menu-title">Crafted with Intention</h2>
+        </div>
+
+        <div class="menu__grid">
+
+          <!-- CARD 1: Samosa Chaat — Veg, Appetiser -->
+          <article class="menu-card menu-card--veg" aria-label="Samosa Chaat">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish01/400/280" alt="Samosa Chaat" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Appetiser</p>
+              <h3 class="menu-card__name">Samosa Chaat</h3>
+              <p class="menu-card__description">
+                Crispy samosas, tamarind chutney, whipped yogurt, pomegranate, and sev.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;180</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: Seekh Kebab — Non-veg, Appetiser -->
+          <article class="menu-card menu-card--nonveg" aria-label="Seekh Kebab">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish02/400/280" alt="Seekh Kebab" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Non-vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Appetiser</p>
+              <h3 class="menu-card__name">Seekh Kebab</h3>
+              <p class="menu-card__description">
+                Minced lamb with saffron, cardamom and charcoal smoke. Served with raita.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;320</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: Paneer Tikka — Veg, Appetiser, Chef's Special -->
+          <article class="menu-card menu-card--veg" aria-label="Paneer Tikka">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish03/400/280" alt="Paneer Tikka" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Vegetarian"></span>
+              <span class="menu-card__badge" aria-label="Chef's Special">Chef's Special</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Appetiser</p>
+              <h3 class="menu-card__name">Paneer Tikka</h3>
+              <p class="menu-card__description">
+                Kashmiri chilli marinade, stone-fired paneer, pickled onion, mint chutney.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;280</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: Butter Chicken — Non-veg, Main, Chef's Special, FEATURED -->
+          <article class="menu-card menu-card--nonveg menu-card--featured" aria-label="Butter Chicken">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish04/800/280" alt="Butter Chicken" width="800" height="280">
+              <span class="menu-card__indicator" aria-label="Non-vegetarian"></span>
+              <span class="menu-card__badge" aria-label="Chef's Special">Chef's Special</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Main Course</p>
+              <h3 class="menu-card__name">Butter Chicken</h3>
+              <p class="menu-card__description">
+                Slow-cooked chicken in a velvety tomato-cream sauce, finished with house-made
+                white butter and fenugreek. Served with roomali roti.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;480</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: Dal Makhani — Veg, Main, Chef's Special -->
+          <article class="menu-card menu-card--veg" aria-label="Dal Makhani">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish05/400/280" alt="Dal Makhani" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Vegetarian"></span>
+              <span class="menu-card__badge" aria-label="Chef's Special">Chef's Special</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Main Course</p>
+              <h3 class="menu-card__name">Dal Makhani</h3>
+              <p class="menu-card__description">
+                Black lentils simmered overnight with tomato, ginger, and cream.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;360</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 6: Lamb Rogan Josh — Non-veg, Main -->
+          <article class="menu-card menu-card--nonveg" aria-label="Lamb Rogan Josh">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish06/400/280" alt="Lamb Rogan Josh" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Non-vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Main Course</p>
+              <h3 class="menu-card__name">Lamb Rogan Josh</h3>
+              <p class="menu-card__description">
+                Kashmiri lamb braised in aromatic whole spices, finished with Ratan Jot.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;580</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 7: Palak Paneer — Veg, Main -->
+          <article class="menu-card menu-card--veg" aria-label="Palak Paneer">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish07/400/280" alt="Palak Paneer" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Main Course</p>
+              <h3 class="menu-card__name">Palak Paneer</h3>
+              <p class="menu-card__description">
+                Fresh spinach puree with house-pressed cottage cheese and a hint of nutmeg.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;340</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 8: Prawn Masala — Non-veg, Main -->
+          <article class="menu-card menu-card--nonveg" aria-label="Prawn Masala">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish08/400/280" alt="Prawn Masala" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Non-vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Main Course</p>
+              <h3 class="menu-card__name">Prawn Masala</h3>
+              <p class="menu-card__description">
+                Coastal tiger prawns in a fiery Chettinad masala. Paired with appam.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;620</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 9: Gulab Jamun — Veg, Dessert -->
+          <article class="menu-card menu-card--veg" aria-label="Gulab Jamun">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish09/400/280" alt="Gulab Jamun" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Dessert</p>
+              <h3 class="menu-card__name">Gulab Jamun</h3>
+              <p class="menu-card__description">
+                Milk-solid dumplings soaked in rose-cardamom syrup, served warm.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;180</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 10: Kulfi Falooda — Veg, Dessert -->
+          <article class="menu-card menu-card--veg" aria-label="Kulfi Falooda">
+            <div class="menu-card__image">
+              <img src="https://picsum.photos/seed/dish10/400/280" alt="Kulfi Falooda" width="400" height="280">
+              <span class="menu-card__indicator" aria-label="Vegetarian"></span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__category">Dessert</p>
+              <h3 class="menu-card__name">Kulfi Falooda</h3>
+              <p class="menu-card__description">
+                Hand-churned pistachio kulfi, vermicelli, basil seeds and rose syrup.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">&#8377;220</span>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.menu__grid -->
+      </div><!-- /.menu__inner -->
+
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+
+      <div class="contact__inner">
+
+        <div class="contact__header">
+          <p class="contact__label">Visit Us</p>
+          <h2 class="contact__title" id="contact-title">Find Navarasa</h2>
+        </div>
+
+        <div class="contact__grid">
+
+          <div class="contact__info">
+            <div class="contact__info-item">
+              <strong>Address</strong>
+              <address>
+                12, Church Street,<br>
+                Shanthala Nagar, Ashok Nagar,<br>
+                Bengaluru, Karnataka 560001
+              </address>
+            </div>
+            <div class="contact__info-item">
+              <strong>Reservations</strong>
+              <p><a href="tel:+918012345678">+91 80 1234 5678</a></p>
+              <p><a href="mailto:table@navarasa.in">table@navarasa.in</a></p>
+            </div>
+          </div>
+
+          <div class="contact__hours">
+            <strong>Hours</strong>
+            <div class="contact__hours-row">
+              <span>Monday – Thursday</span>
+              <span>12:00 – 22:30</span>
+            </div>
+            <div class="contact__hours-row">
+              <span>Friday – Saturday</span>
+              <span>12:00 – 23:30</span>
+            </div>
+            <div class="contact__hours-row">
+              <span>Sunday</span>
+              <span>11:00 – 22:00</span>
+            </div>
+            <div class="contact__hours-row">
+              <span>Closed on</span>
+              <span>Diwali, Eid, Christmas</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__brand">Navarasa</p>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <a href="#about"   class="footer__nav-link">About</a>
+        <a href="#menu"    class="footer__nav-link">Menu</a>
+        <a href="#contact" class="footer__nav-link">Contact</a>
+      </nav>
+      <p class="footer__copy">&copy; 2026 Navarasa. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

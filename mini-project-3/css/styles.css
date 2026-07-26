@@ -1,0 +1,519 @@
+/* ===================================================
+   UI Component Showcase — styles.css
+   BEM naming · CSS custom properties · hover/focus animations
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #111827;
+  background: #F3F4F6;
+}
+
+a    { color: inherit; text-decoration: none; }
+img  { display: block; max-width: 100%; }
+
+/* ─── Design tokens ─── */
+:root {
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  12px;
+  --radius-pill: 999px;
+
+  /* Button */
+  --btn-bg:           #2563EB;
+  --btn-bg-hover:     #1D4ED8;
+  --btn-bg-active:    #1E40AF;
+  --btn-ring:         rgba(37, 99, 235, 0.35);
+
+  /* Card */
+  --card-bg:          #ffffff;
+  --card-border:      #E5E7EB;
+  --card-shadow:      0 1px 3px rgba(0,0,0,0.08);
+  --card-shadow-hover:0 8px 24px rgba(0,0,0,0.13);
+  --card-title:       #111827;
+  --card-text:        #6B7280;
+
+  /* Chip */
+  --chip-bg:          #EEF2FF;
+  --chip-color:       #3730A3;
+  --chip-border:      #C7D2FE;
+  --chip-remove-hover:#C7D2FE;
+  --chip-remove-color:#6366F1;
+
+  /* Progress */
+  --progress-track:   #E5E7EB;
+  --progress-fill:    #22C55E;
+  --progress-ring:    rgba(34, 197, 94, 0.35);
+
+  /* Input */
+  --input-border:     #D1D5DB;
+  --input-border-hover:#9CA3AF;
+  --input-border-focus:#2563EB;
+  --input-ring:       rgba(37, 99, 235, 0.25);
+
+  /* Tooltip */
+  --tooltip-bg:       #1F2937;
+  --tooltip-color:    #F9FAFB;
+
+  /* Breadcrumb */
+  --crumb-color:      #6B7280;
+  --crumb-current:    #111827;
+  --crumb-sep:        #D1D5DB;
+  --crumb-hover:      #2563EB;
+
+  /* Pagination */
+  --page-color:       #374151;
+  --page-bg:          #ffffff;
+  --page-border:      #D1D5DB;
+  --page-hover-bg:    #F3F4F6;
+  --page-active-bg:   #2563EB;
+  --page-active-color:#ffffff;
+}
+
+/* ─── Page layout ─── */
+.showcase {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+.showcase__header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.showcase__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #111827;
+  margin-bottom: 0.35rem;
+}
+
+.showcase__desc {
+  font-size: 0.9rem;
+  color: #6B7280;
+}
+
+/* ─── Section ─── */
+.showcase-section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.showcase-section:last-child { border-bottom: none; }
+
+.showcase-section__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Demo stage — white box around each component ─── */
+.demo {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+  min-height: 90px;
+}
+
+/* row variant — chips side by side */
+.demo--row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* col variant — stacked items (progress bar + hint) */
+.demo--col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.demo__hint {
+  font-size: 0.78rem;
+  color: #9CA3AF;
+}
+
+
+/* ===================================================
+   1. Button
+   States: default, :hover, :focus-visible, :active
+   =================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--btn-bg);
+  color: #fff;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--btn-ring);
+}
+
+.btn:active {
+  background: var(--btn-bg-active);
+}
+
+
+/* ===================================================
+   2. Card
+   States: default, :hover (lift + shadow)
+   =================================================== */
+.card {
+  width: 300px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.card__image {
+  width: 100%;
+}
+
+.card__body {
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--card-title);
+  margin-bottom: 0.35rem;
+}
+
+.card__description {
+  font-size: 0.875rem;
+  color: var(--card-text);
+  line-height: 1.55;
+}
+
+
+/* ===================================================
+   3. Badge / Tag Chip
+   States: default, remove :hover, remove :focus-visible, remove :active
+   =================================================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--chip-bg);
+  color: var(--chip-color);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--chip-remove-color);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.chip__remove:hover {
+  background: var(--chip-remove-hover);
+}
+
+.chip__remove:focus-visible {
+  outline: 2px solid var(--chip-remove-color);
+  outline-offset: 1px;
+}
+
+.chip__remove:active {
+  opacity: 0.7;
+}
+
+
+/* ===================================================
+   4. Progress Bar
+   States: default, :hover (glow), :focus-visible (ring)
+   =================================================== */
+.progress {
+  width: 100%;
+  height: 10px;
+  background: var(--progress-track);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  cursor: default;
+  transition: box-shadow 0.2s ease;
+}
+
+.progress:hover {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.progress:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--progress-ring);
+}
+
+/* width matches aria-valuenow="65" */
+.progress__fill {
+  width: 65%;
+  height: 100%;
+  background: var(--progress-fill);
+  border-radius: inherit;
+}
+
+
+/* ===================================================
+   5. Form Input
+   States: default, :hover (border darkens), :focus-visible (ring)
+   =================================================== */
+.field {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+}
+
+.field__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: #111827;
+  background: #fff;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field__input::placeholder { color: #9CA3AF; }
+
+.field__input:hover {
+  border-color: var(--input-border-hover);
+}
+
+.field__input:focus-visible {
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px var(--input-ring);
+}
+
+
+/* ===================================================
+   6. Tooltip
+   States: hidden by default, shown on trigger :hover / :focus-visible
+   =================================================== */
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-wrapper__trigger {
+  padding: 0.5rem 1rem;
+  border: 1px solid #E5E7EB;
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.tooltip-wrapper__trigger:hover {
+  border-color: #9CA3AF;
+}
+
+.tooltip-wrapper__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--btn-ring);
+}
+
+/* Tooltip bubble: hidden until trigger is hovered/focused */
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-color);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Small downward arrow via ::after */
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--tooltip-bg);
+}
+
+.tooltip-wrapper__trigger:hover + .tooltip,
+.tooltip-wrapper__trigger:focus-visible + .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ===================================================
+   7. Breadcrumb Trail
+   States: link default, :hover, :focus-visible, current item
+   =================================================== */
+.breadcrumb__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 4px;
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--crumb-color);
+}
+
+.breadcrumb__item:not(:last-child)::after {
+  content: '/';
+  color: var(--crumb-sep);
+  margin-left: 4px;
+}
+
+.breadcrumb__item--current {
+  font-weight: 600;
+  color: var(--crumb-current);
+}
+
+.breadcrumb__link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb__link:hover {
+  color: var(--crumb-hover);
+  text-decoration: underline;
+}
+
+.breadcrumb__link:focus-visible {
+  outline: 2px solid var(--crumb-hover);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* ===================================================
+   8. Pagination
+   States: default, :hover, :focus-visible, active, disabled
+   =================================================== */
+.pagination {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 4px;
+}
+
+.pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--page-color);
+  background: var(--page-bg);
+  border: 1px solid var(--page-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pagination__link:hover {
+  background: var(--page-hover-bg);
+  border-color: #9CA3AF;
+}
+
+.pagination__link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--btn-ring);
+}
+
+.pagination__item--active .pagination__link {
+  background: var(--page-active-bg);
+  border-color: var(--page-active-bg);
+  color: var(--page-active-color);
+  font-weight: 600;
+}
+
+.pagination__item--disabled .pagination__link {
+  color: #D1D5DB;
+  background: #F9FAFB;
+  pointer-events: none;
+}

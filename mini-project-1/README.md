@@ -52,6 +52,16 @@ Mini Project 1/
     └── contact.css      ← contact info + form styles
 ```
 
+## Screenshots
+
+| Home | About |
+|---|---|
+| ![Home page](screenshots/home.png) | ![About page](screenshots/about.png) |
+
+| Courses | Contact |
+|---|---|
+| ![Courses page](screenshots/courses.png) | ![Contact page](screenshots/contact.png) |
+
 ## How to Open
 
 Open any `.html` file directly in a browser — no server or build step needed.

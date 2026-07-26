@@ -1,0 +1,910 @@
+/* =====================================================
+   NAVARASA — styles.css
+   Single stylesheet for a single-page site.
+   Sections are labeled so you can follow along
+   as each one is styled in sequence.
+   ===================================================== */
+
+
+/* =====================================================
+   1. BASE — Reset, Custom Properties, Typography
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+/* --- Custom Properties (Design Tokens) ---
+   Defined once on :root, referenced everywhere with var().
+   Changing a single token here updates every usage instantly. */
+:root {
+  /* Brand Colors */
+  --color-primary:      #7B1D1D;   /* Deep Burgundy */
+  --color-gold:         #C9A227;   /* Antique Gold */
+  --color-bg:           #FFFDF7;   /* Warm Ivory */
+  --color-bg-dark:      #1C1010;   /* Near-black */
+  --color-text:         #1C1C1C;   /* Charcoal */
+  --color-text-muted:   #6B6B6B;   /* Gray */
+  --color-text-on-dark: #F5F0E8;   /* Cream */
+  --color-border:       #E8DDD0;   /* Warm border */
+  --color-veg:          #2D7A2D;   /* Green indicator */
+  --color-nonveg:       #C0392B;   /* Red indicator */
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Lato', system-ui, sans-serif;
+
+  /* Spacing & Layout */
+  --section-padding-v: 5rem;
+  --section-padding-h: 1.5rem;
+  --max-width:         1200px;
+  --nav-height:        64px;
+}
+
+/* --- CSS Reset ---
+   Normalises browser defaults so we start from a clean slate.
+   box-sizing: border-box — padding and border are INCLUDED
+   in the element's total width/height, not added on top. */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* smooth scroll makes anchor links (#menu, #about) animate
+   instead of jumping abruptly */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Images and video fill their container and don't overflow */
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove default bullet/number styling from lists */
+ul, ol {
+  list-style: none;
+}
+
+/* Anchors inherit color and remove underline by default;
+   we'll add custom styles per component */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Base Typography ---
+   Two-font system: display font for headings, body font for text.
+   line-height: 1.7 gives comfortable reading width for paragraphs. */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;           /* 16px in most browsers */
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* h1–h3 use the serif display font and tighter line-height
+   (headings don't need the wide 1.7 spacing paragraphs need) */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+
+/* =====================================================
+   2. NAVIGATION
+   ===================================================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;             /* sit above all page content */
+  height: var(--nav-height);
+  background-color: var(--color-bg-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* nav__inner centres content and limits max-width.
+   display: flex + align-items: center keeps logo and links
+   vertically centred. justify-content: space-between pushes
+   logo left, menu right. */
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--section-padding-h);
+  position: relative;       /* needed so the dropdown can be positioned below */
+}
+
+/* Logo: elegant serif brand mark in gold */
+.nav__logo-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.02em;
+}
+
+/* --- Hamburger: the hidden checkbox ---
+   We hide the actual input visually. Its :checked state is still
+   tracked by the browser — the label click toggles it. */
+.nav__toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;     /* input is invisible; label handles clicks */
+}
+
+/* The label is the visible ☰ icon button.
+   It's hidden on desktop (display: none), shown on mobile. */
+.nav__toggle-label {
+  display: none;            /* hidden on desktop */
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: var(--color-text-on-dark);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.nav__toggle-label:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --- 3-bar hamburger icon via CSS alone ---
+   One span gives us the middle bar. ::before and ::after
+   give us the top and bottom bars.
+   No image, no SVG, no icon library needed. */
+.nav__hamburger,
+.nav__hamburger::before,
+.nav__hamburger::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: currentColor;   /* inherits color from label */
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav__hamburger {
+  position: relative;
+}
+
+.nav__hamburger::before,
+.nav__hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.nav__hamburger::before { top: -7px; }   /* top bar */
+.nav__hamburger::after  { top:  7px; }   /* bottom bar */
+
+/* --- Checked state: bars animate into ✕ ---
+   The ~ combinator (general sibling) selects .nav__toggle-label
+   that comes AFTER the :checked input in the same parent.
+   This is why the DOM order matters: input → label → menu. */
+.nav__toggle-input:checked ~ .nav__toggle-label .nav__hamburger {
+  background-color: transparent;    /* hide the middle bar */
+}
+
+.nav__toggle-input:checked ~ .nav__toggle-label .nav__hamburger::before {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav__toggle-input:checked ~ .nav__toggle-label .nav__hamburger::after {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* --- Desktop navigation list ---
+   flex: row, centered, gap between items */
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav__link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-on-dark);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav__link:hover {
+  color: var(--color-gold);
+}
+
+/* .nav__link--cta: the "Reserve a Table" link styled as a button */
+.nav__link--cta {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-dark);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+.nav__link--cta:hover {
+  background-color: transparent;
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+
+/* =====================================================
+   3. HERO
+   ===================================================== */
+
+/* --- Define the 3 animations used in the hero --- */
+
+/* Ken Burns: background image zooms out slowly.
+   Creates a cinematic feeling without any JavaScript. */
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1.00); }
+}
+
+/* Staggered entrance: each content element fades up from below.
+   animation-fill-mode: both keeps elements invisible (opacity: 0)
+   BEFORE their animation delay fires. Without this, all elements
+   would flash visible before fading in. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative underline grows from left to right */
+@keyframes line-grow {
+  from { width: 0; }
+  to   { width: 56px; }
+}
+
+/* Hero container: full viewport height, dark background, positioned
+   so the absolute child (.hero__bg) fills it exactly */
+.hero {
+  position: relative;         /* establishes positioning context */
+  height: 100vh;
+  min-height: 500px;          /* never collapses to nothing on very short screens */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;           /* clip the scaled-up bg image at the boundary */
+  background-color: var(--color-bg-dark);
+}
+
+/* The background image div sits behind the content.
+   Positioned absolutely so it fills the parent without affecting layout.
+   We animate the bg div independently from the content div — this is
+   why the image is a <div> with a CSS background, not an <img> tag. */
+.hero__bg {
+  position: absolute;
+  inset: 0;                   /* shorthand for top:0; right:0; bottom:0; left:0 */
+  background-image: url('https://picsum.photos/seed/navarasa/1920/1080');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.45;              /* darken: the near-black section bg shows through */
+  animation: hero-zoom 8s ease-out both;  /* slow zoom, play once */
+}
+
+/* Dark gradient overlay via pseudo-element: makes text legible
+   against any background photo without relying on fixed opacity.
+   ::before sits on top of .hero__bg but behind .hero__content. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 16, 16, 0.15) 0%,
+    rgba(28, 16, 16, 0.60) 100%
+  );
+  z-index: 1;
+}
+
+/* Content layer: above the overlay */
+.hero__content {
+  position: relative;
+  z-index: 2;                 /* above ::before overlay */
+  text-align: center;
+  color: var(--color-text-on-dark);
+  padding: 2rem var(--section-padding-h);
+}
+
+/* Small uppercase label — fades in first */
+.hero__tagline {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1rem;
+  animation: fade-up 0.7s ease-out 0.2s both;
+}
+
+/* Main title: clamp() for fluid sizing between viewports.
+   clamp(min, preferred, max) — no @media needed for font-size.
+   At 375px:  roughly 3rem
+   At 768px:  roughly 5rem
+   At 1440px: capped at 7rem */
+.hero__title {
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  animation: fade-up 0.7s ease-out 0.5s both;
+}
+
+/* Decorative gold line under the title */
+.hero__title::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin: 0.75rem auto 0;
+  animation: line-grow 0.6s ease-out 0.9s both;
+}
+
+/* Subtitle: italic serif, lighter weight */
+.hero__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  margin-bottom: 2.5rem;
+  color: rgba(245, 240, 232, 0.85);
+  animation: fade-up 0.7s ease-out 0.8s both;
+}
+
+/* CTA button */
+.hero__cta {
+  display: inline-block;
+  padding: 0.85rem 2.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-bg-dark);
+  background-color: var(--color-gold);
+  border: 2px solid var(--color-gold);
+  border-radius: 2px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  animation: fade-up 0.7s ease-out 1.1s both;
+}
+
+.hero__cta:hover {
+  background-color: transparent;
+  color: var(--color-gold);
+}
+
+
+/* =====================================================
+   4. ABOUT
+   ===================================================== */
+
+.about {
+  padding: var(--section-padding-v) var(--section-padding-h);
+  background-color: var(--color-bg);
+}
+
+/* __inner: max-width container + 2-column flex layout.
+   gap: 4rem gives breathing room between text and image. */
+.about__inner {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Text column: flex-basis 1 means both columns share space equally */
+.about__text {
+  flex: 1;
+}
+
+/* Small uppercase label above the heading — reused in menu and contact */
+.about__label,
+.menu__label,
+.contact__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+}
+
+.about__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-primary);
+  margin-bottom: 1.25rem;
+}
+
+/* Decorative line under the about title — same pattern as hero */
+.about__title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin-top: 0.75rem;
+}
+
+.about__body {
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  max-width: 52ch;            /* ch unit = width of "0" character — limits line length */
+}
+
+.about__body:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Image column: same flex-1 share, with a frame effect */
+.about__image {
+  flex: 1;
+}
+
+/* The decorative frame: offset border using box-shadow and
+   a subtle offset position trick. */
+.about__image-frame {
+  position: relative;
+}
+
+/* Gold offset border: appears behind the image */
+.about__image-frame::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 2px solid var(--color-gold);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about__image-frame img {
+  position: relative;
+  z-index: 1;                /* image sits above the frame border */
+  width: 100%;
+  height: 400px;
+  object-fit: cover;         /* fill the box, crop if needed */
+  border-radius: 2px;
+}
+
+
+/* =====================================================
+   5. MENU
+   ===================================================== */
+
+/* Alternate background (slightly off-white) to visually
+   separate the menu from the about section above it */
+.menu {
+  padding: var(--section-padding-v) var(--section-padding-h);
+  background-color: #F5EEE4;
+}
+
+.menu__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.menu__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.menu__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-primary);
+}
+
+.menu__title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin: 0.75rem auto 0;
+}
+
+/* --- CSS Grid for the menu cards ---
+   repeat(4, 1fr): 4 equal columns on desktop.
+   gap: space between cards in both rows and columns. */
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* --- Menu Card (BEM Block) ---
+   White card with subtle shadow, rounded corners. */
+.menu-card {
+  background-color: #fff;
+  border-radius: 4px;
+  overflow: hidden;           /* clips the image to the card border-radius */
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);      /* lifts the card on hover */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Featured modifier: spans 2 columns ---
+   grid-column: span 2 tells the grid to place this item
+   across 2 column tracks instead of 1. */
+.menu-card--featured {
+  grid-column: span 2;
+}
+
+/* --- Image container: relative so we can position badge/indicator over it --- */
+.menu-card__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card__image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Slight zoom on card hover — notice we animate the img, not the container */
+.menu-card:hover .menu-card__image img {
+  transform: scale(1.04);
+}
+
+/* --- Veg / Non-veg indicator dot ---
+   Positioned absolute in the top-right corner of the image.
+   The color is set via the modifier class. */
+.menu-card__indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Modifier: green for veg */
+.menu-card--veg .menu-card__indicator {
+  background-color: var(--color-veg);
+}
+
+/* Modifier: red for non-veg */
+.menu-card--nonveg .menu-card__indicator {
+  background-color: var(--color-nonveg);
+}
+
+/* --- Chef's Special badge ---
+   Positioned in the top-left corner.
+   The ribbon effect uses a thick box-shadow to appear to extend off-canvas. */
+.menu-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0 2px 2px 0;
+}
+
+/* --- Card body ---
+   flex-grow: 1 makes the body fill the remaining card height,
+   so all cards in a row have equal height regardless of text amount. */
+.menu-card__body {
+  padding: 1rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.menu-card__category {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.3rem;
+}
+
+.menu-card__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.menu-card__description {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  flex-grow: 1;               /* pushes the price footer to the bottom */
+  margin-bottom: 0.75rem;
+}
+
+/* --- Card footer: price row at the bottom --- */
+.menu-card__footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.6rem;
+  margin-top: auto;
+}
+
+.menu-card__price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+
+/* =====================================================
+   6. CONTACT
+   ===================================================== */
+
+.contact {
+  padding: var(--section-padding-v) var(--section-padding-h);
+  background-color: var(--color-bg);
+}
+
+.contact__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.contact__header {
+  margin-bottom: 2.5rem;
+}
+
+.contact__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-primary);
+}
+
+.contact__title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin-top: 0.75rem;
+}
+
+/* 2-column layout: info on the left, hours on the right */
+.contact__grid {
+  display: flex;
+  gap: 4rem;
+}
+
+.contact__info,
+.contact__hours {
+  flex: 1;
+}
+
+.contact__info strong,
+.contact__hours strong {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+}
+
+.contact__info-item {
+  margin-bottom: 1.5rem;
+}
+
+/* address: browser gives it italic by default.
+   font-style: normal resets that. */
+.contact__info-item address {
+  font-style: normal;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.contact__info-item p {
+  color: var(--color-text-muted);
+}
+
+.contact__info-item a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Hours rows: flex + space-between puts day on the left, time on the right */
+.contact__hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.contact__hours-row:first-of-type {
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* =====================================================
+   7. FOOTER
+   ===================================================== */
+
+.footer {
+  background-color: var(--color-bg-dark);
+  padding: 3rem var(--section-padding-h);
+  color: var(--color-text-on-dark);
+  text-align: center;
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.04em;
+  margin-bottom: 1.25rem;
+}
+
+.footer__nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer__nav-link {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.6);
+  transition: color 0.2s ease;
+}
+
+.footer__nav-link:hover {
+  color: var(--color-gold);
+}
+
+.footer__copy {
+  font-size: 0.75rem;
+  color: rgba(245, 240, 232, 0.35);
+}
+
+
+/* =====================================================
+   8. RESPONSIVE — Media Queries
+   ===================================================== */
+
+/* ---- 900px and below: tablet ---- */
+@media (max-width: 900px) {
+
+  /* Menu grid: 4 cols → 2 cols */
+  .menu__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Featured card still spans 2 — works because we now have 2 cols */
+  .menu-card--featured {
+    grid-column: span 2;
+  }
+
+  /* About: side-by-side → stacked */
+  .about__inner {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .about__image {
+    width: 100%;
+  }
+
+  /* Contact: side-by-side → stacked */
+  .contact__grid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+/* ---- 768px and below: show hamburger, collapse nav ---- */
+@media (max-width: 768px) {
+
+  /* Show the hamburger label on mobile */
+  .nav__toggle-label {
+    display: flex;
+  }
+
+  /* Collapse the nav menu (hidden until checkbox is :checked) */
+  .nav__menu {
+    display: none;                  /* hidden by default on mobile */
+    position: absolute;
+    top: var(--nav-height);         /* flush below the navbar */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--color-bg-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5rem 0;
+  }
+
+  /* The ~ sibling combinator: when the checkbox is checked,
+     show the menu that is a sibling of the label, which is a
+     sibling of the checkbox */
+  .nav__toggle-input:checked ~ .nav__menu {
+    display: flex;
+  }
+
+  .nav__link {
+    padding: 0.85rem 1.5rem;
+    border-radius: 0;
+    font-size: 0.9rem;
+  }
+
+  .nav__link:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav__link--cta {
+    margin: 0.5rem 1rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+}
+
+/* ---- 480px and below: single column ---- */
+@media (max-width: 480px) {
+
+  :root {
+    --section-padding-v: 3.5rem;
+  }
+
+  /* Menu: 2 cols → 1 col */
+  .menu__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Featured card: no need to span on single-column */
+  .menu-card--featured {
+    grid-column: span 1;
+  }
+
+  .menu-card__image img,
+  .menu-card--featured .menu-card__image img {
+    height: 200px;
+  }
+}
