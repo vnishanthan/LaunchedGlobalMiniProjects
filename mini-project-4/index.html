@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Habit Tracker</h1>
+    <p class="page-header__sub">Build better habits, one day at a time.</p>
+  </header>
+
+  <main class="page-main">
+
+    <!-- Add Habit Form -->
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="form-section__title">Add a New Habit</h2>
+
+      <form id="habit-form" novalidate>
+
+        <div class="form-group">
+          <label for="input-name" class="form-label">Habit name</label>
+          <input
+            type="text"
+            id="input-name"
+            name="name"
+            class="form-input"
+            placeholder="e.g. Morning run"
+            autocomplete="off"
+            required
+          />
+          <span class="field-error" id="error-name" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="input-category" class="form-label">Category</label>
+          <select id="input-category" name="category" class="form-input form-select">
+            <option value="">Select a category…</option>
+            <option value="health">Health</option>
+            <option value="work">Work</option>
+            <option value="learning">Learning</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="field-error" id="error-category" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="input-frequency" class="form-label">Frequency</label>
+          <select id="input-frequency" name="frequency" class="form-input form-select">
+            <option value="">Select frequency…</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+          <span class="field-error" id="error-frequency" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Add Habit</button>
+
+      </form>
+    </section>
+
+    <!-- Filter Bar -->
+    <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter habits by category">
+      <button class="filter-btn filter-btn--active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="health">Health</button>
+      <button class="filter-btn" data-filter="work">Work</button>
+      <button class="filter-btn" data-filter="learning">Learning</button>
+      <button class="filter-btn" data-filter="other">Other</button>
+    </div>
+
+    <!-- Habit List -->
+    <div id="habit-list" class="habit-list" aria-live="polite" aria-label="Habit list"></div>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
