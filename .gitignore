@@ -8,3 +8,8 @@ Thumbs.db
 # Editor folders
 .vscode/
 .idea/
+
+# Learning docs (local reference only — not pushed)
+mini-project-4/docs/
+mini-project-5/docs/
+mini-project-6/docs/
