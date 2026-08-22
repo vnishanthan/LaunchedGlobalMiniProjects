@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="vnishanthan — Frontend Developer portfolio">
+  <meta name="author" content="Nishanthan V">
+  <meta name="theme-color" content="#0F172A">
+
+  <title>Nishanthan V — Frontend Developer</title>
+
+  <!-- Google Fonts preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" role="banner">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo">vnishanthan</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav__links">
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__content">
+        <p class="hero__greeting">Hi, I'm</p>
+        <h1 class="hero__name">Nishanthan V</h1>
+        <p class="hero__role">Frontend Developer <span class="hero__role-cursor" aria-hidden="true">|</span></p>
+        <p class="hero__bio">Building clean, accessible web experiences with HTML, CSS and JavaScript.</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--outline">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="section__inner">
+        <div class="about__photo reveal">
+          <img
+            src="https://picsum.photos/seed/portfolio-avatar/400/400"
+            alt="Nishanthan V — Frontend Developer"
+            width="400"
+            height="400"
+            loading="lazy">
+        </div>
+        <div class="about__text reveal">
+          <p class="section__label">About Me</p>
+          <h2 class="section__title" id="about-heading">Turning ideas into interfaces</h2>
+          <p class="about__body">I'm a frontend developer based in India, passionate about building web experiences that are fast, accessible, and visually polished. I've built projects ranging from ed-tech platforms to restaurant landing pages using only HTML, CSS, and vanilla JavaScript.</p>
+          <p class="about__body">I believe in understanding fundamentals before reaching for frameworks — every project in this portfolio is built without libraries.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="skills" id="skills" aria-labelledby="skills-heading">
+      <div class="section__inner">
+        <p class="section__label">What I Know</p>
+        <h2 class="section__title" id="skills-heading">Skills</h2>
+        <div class="skills__grid" id="skills-grid">
+          <!-- Rendered by js/skills.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <div class="section__inner">
+        <p class="section__label">My Work</p>
+        <h2 class="section__title" id="projects-heading">Projects</h2>
+        <div class="projects__grid" id="projects-grid">
+          <!-- Rendered by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="section__inner section__inner--narrow">
+        <p class="section__label">Say Hello</p>
+        <h2 class="section__title" id="contact-heading">Get in Touch</h2>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label class="form-group__label" for="cf-name">Name</label>
+            <input
+              class="form-group__input"
+              type="text"
+              id="cf-name"
+              name="name"
+              autocomplete="name"
+              placeholder="Your name">
+            <span class="form-group__error" id="cf-name-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-group__label" for="cf-email">Email</label>
+            <input
+              class="form-group__input"
+              type="email"
+              id="cf-email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com">
+            <span class="form-group__error" id="cf-email-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-group__label" for="cf-message">Message</label>
+            <textarea
+              class="form-group__input form-group__input--textarea"
+              id="cf-message"
+              name="message"
+              rows="5"
+              placeholder="What's on your mind?"></textarea>
+            <span class="form-group__error" id="cf-message-error" aria-live="polite"></span>
+          </div>
+          <button class="btn btn--primary" type="submit">Send Message</button>
+        </form>
+        <div class="contact-success" id="contact-success" hidden>
+          <p>Thanks for reaching out! I'll get back to you soon.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__copy">&copy; 2026 Nishanthan V. Built with HTML, CSS &amp; Vanilla JS.</p>
+      <nav aria-label="Footer navigation">
+        <a href="https://github.com/vnishanthan" class="footer__link" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
