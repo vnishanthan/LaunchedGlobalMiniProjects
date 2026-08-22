@@ -1,0 +1,207 @@
+/* =========================================
+   CSS Reset & Base
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   Page Layout
+   ========================================= */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* =========================================
+   Header
+   ========================================= */
+.page-header {
+  padding: 2.5rem 2rem 2rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.page-header h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* =========================================
+   Table Wrapper
+   ========================================= */
+.table-wrapper {
+  padding: 1.5rem 2rem;
+  overflow-x: auto;
+}
+
+/* =========================================
+   Table
+   ========================================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+thead tr {
+  background-color: #f9fafb;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+thead th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #374151;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.15s ease;
+}
+
+/* Alternating row colors */
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  color: #374151;
+}
+
+/* =========================================
+   Code tags
+   ========================================= */
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+/* =========================================
+   Function name column
+   ========================================= */
+.fn-name {
+  font-weight: 700;
+  color: #2563eb;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* =========================================
+   Input column
+   ========================================= */
+.input-col {
+  max-width: 200px;
+}
+
+/* =========================================
+   Badges
+   ========================================= */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--pass {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.badge--fail {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.badge--info {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.page-footer {
+  padding: 1.25rem 2rem;
+  border-top: 1px solid #e5e7eb;
+  background-color: #fafafa;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 640px) {
+  .page-header {
+    padding: 1.5rem 1rem 1.25rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .table-wrapper {
+    padding: 1rem;
+  }
+
+  thead th,
+  tbody td {
+    padding: 0.6rem 0.75rem;
+  }
+}
